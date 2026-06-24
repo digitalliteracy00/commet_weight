@@ -2,7 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>댓글의 무게 — 사이버폭력 시뮬레이션</title>
 <style>
   :root{
@@ -39,6 +42,12 @@
     min-height:100vh;
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
+    /* 태블릿/크롬북 터치 최적화 */
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    overscroll-behavior:none;
   }
 
   .page{max-width:520px;margin:0 auto;padding:28px 16px 48px;}
@@ -189,21 +198,28 @@
     border:1px solid var(--border-soft);
     color:var(--text-primary);
     border-radius:13px;
-    padding:13px 14px;
+    padding:16px 14px;
+    min-height:52px;
     font-size:20px;
     font-family:var(--font-body);
     cursor:pointer;
     transition:background .15s ease, border-color .15s ease, transform .1s ease;
     line-height:1.4;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    -webkit-appearance:none;
+    appearance:none;
+    width:100%;
+    box-sizing:border-box;
   }
   .choice-btn:hover{background:var(--surface-hover);border-color:rgba(255,255,255,0.16);}
-  .choice-btn:active{transform:scale(0.99);}
-  .choice-btn:focus-visible{outline:2px solid var(--accent-future);outline-offset:2px;}
+  .choice-btn:active{transform:scale(0.99);background:var(--surface-hover);}
+  .choice-btn:focus-visible{outline:3px solid var(--accent-future);outline-offset:2px;}
 
   /* ---- discuss subscreen ---- */
   .discuss-box textarea{
     width:100%;
-    min-height:74px;
+    min-height:80px;
     resize:vertical;
     background:var(--surface-raised);
     border:1px solid var(--border-soft);
@@ -211,20 +227,29 @@
     color:var(--text-primary);
     font-family:var(--font-body);
     font-size:16px;
-    padding:12px;
+    padding:14px;
     margin:10px 0 12px;
+    box-sizing:border-box;
+    -webkit-appearance:none;
+    appearance:none;
   }
   .discuss-box textarea:focus-visible{outline:2px solid var(--accent-future);}
   .discuss-actions{display:flex;flex-direction:column;gap:9px;}
   .btn{
     border:none;
     border-radius:12px;
-    padding:12px 14px;
+    padding:15px 14px;
+    min-height:52px;
     font-size:16px;
     font-weight:700;
     font-family:var(--font-body);
     cursor:pointer;
     transition:filter .15s ease, transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    -webkit-appearance:none;
+    appearance:none;
+    box-sizing:border-box;
   }
   .btn:active{transform:scale(0.99);}
   .btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
@@ -358,6 +383,21 @@
     .screen.fade{animation:none;}
     .gauge-marker{transition:none;}
     .dot{transition:none;}
+  }
+
+  /* 태블릿 / 크롬북 대형 화면 */
+  @media (min-width: 600px){
+    .page{padding:32px 24px 56px;}
+    .phone{max-width:480px;}
+    .choice-btn{padding:18px 18px;}
+    .btn{padding:17px 18px;}
+    .screen{padding:8px 22px 26px;}
+  }
+
+  /* 터치 디바이스에서 hover 효과 제거 (의도치 않은 하이라이트 방지) */
+  @media (hover: none){
+    .choice-btn:hover{background:var(--surface-raised);border-color:var(--border-soft);}
+    .btn-primary:hover,.btn-ghost:hover{filter:none;}
   }
 </style>
 </head>
@@ -639,7 +679,7 @@
         '<p class="post-title" style="margin-bottom:6px;">“' + escapeHtml(choice.text) + '”</p>' +
         '<p class="post-excerpt">이 댓글을 보내기 전에, 어떤 점이 별로였는지 한 줄로 적어볼까요? (선택사항)</p>' +
         '<div class="discuss-box">' +
-          '<textarea id="reasonInput" placeholder="예: 욕설이 너무 많아요, 진행이 늘어져요..."></textarea>' +
+          '<textarea id="reasonInput" placeholder="예: 욕설이 너무 많아요, 진행이 늘어져요..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>' +
           '<div class="discuss-actions">' +
             '<button class="btn btn-primary btn-full" id="sendWithReason" disabled>이유 적고 보내기</button>' +
             '<button class="btn btn-ghost btn-full" id="sendNoReason">이유 없이 그냥 보내기</button>' +
