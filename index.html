@@ -97,41 +97,6 @@
   .dot.done{background:var(--accent-future);}
   .dot.current{background:var(--text-primary);transform:scale(1.4);}
 
-  .gauge-row{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:0 18px 16px;
-  }
-  .gauge-tag{
-    font-family:var(--font-mono);
-    font-size:16px;
-    letter-spacing:0.06em;
-    padding:3px 7px;
-    border-radius:999px;
-    white-space:nowrap;
-  }
-  .gauge-tag.teal{color:var(--accent-calm);background:var(--accent-calm-dim);}
-  .gauge-tag.danger{color:var(--accent-danger);background:var(--accent-danger-dim);}
-  .gauge-track{
-    position:relative;
-    flex:1;
-    height:6px;
-    border-radius:999px;
-    background:linear-gradient(90deg, var(--accent-calm), var(--surface-raised) 50%, var(--accent-danger));
-    opacity:0.85;
-  }
-  .gauge-marker{
-    position:absolute;
-    top:50%;
-    left:50%;
-    width:13px;height:13px;
-    border-radius:50%;
-    background:#fff;
-    box-shadow:0 0 0 4px var(--surface), 0 2px 10px rgba(0,0,0,0.5);
-    transform:translate(-50%,-50%);
-    transition:left .6s cubic-bezier(.4,0,.2,1);
-  }
 
   .screen{
     padding:6px 18px 22px;
@@ -162,26 +127,137 @@
   }
   .intro-rules b{color:var(--text-primary);}
 
-  /* ---- Post card ---- */
-  .post-card{
-    background:var(--surface-raised);
-    border:1px solid var(--border-soft);
-    border-radius:16px;
-    padding:16px;
-    margin-bottom:14px;
-  }
-  .post-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-  .post-avatar{
-    width:34px;height:34px;border-radius:50%;
-    background:var(--surface-hover);
+  /* ---- Platform UIs ---- */
+
+  /* 공통 */
+  .mock-wrap{border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border-soft);}
+
+  /* YouTube */
+  .yt-wrap{background:#0f0f0f;}
+  .yt-thumb{
+    width:100%;aspect-ratio:16/9;background:#1a1a1a;
     display:flex;align-items:center;justify-content:center;
-    font-size:20px;flex-shrink:0;
+    position:relative;font-size:48px;
   }
-  .post-meta-text{display:flex;flex-direction:column;gap:1px;}
-  .post-creator{font-size:16px;font-weight:700;}
-  .post-sub{font-family:var(--font-mono);font-size:13px;color:var(--text-faint);}
-  .post-title{font-size:20px;font-weight:700;margin:0 0 4px;}
-  .post-excerpt{font-size:16px;color:var(--text-muted);margin:0;}
+  .yt-thumb-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 50%);
+  }
+  .yt-thumb-play{
+    width:56px;height:56px;border-radius:50%;
+    background:rgba(255,0,0,0.9);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;z-index:1;
+  }
+  .yt-time-badge{
+    position:absolute;bottom:8px;right:10px;
+    background:rgba(0,0,0,0.85);color:#fff;
+    font-size:12px;padding:2px 6px;border-radius:4px;font-weight:700;
+  }
+  .yt-info{padding:12px 14px 14px;}
+  .yt-title{font-size:17px;font-weight:700;color:#fff;margin:0 0 8px;line-height:1.35;}
+  .yt-meta{display:flex;align-items:center;gap:8px;}
+  .yt-avatar{width:32px;height:32px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .yt-channel{font-size:13px;color:#aaa;font-weight:600;}
+  .yt-stats{font-size:12px;color:#777;margin-left:auto;}
+  .yt-desc{font-size:14px;color:#aaa;margin:10px 0 0;padding-top:10px;border-top:1px solid #222;line-height:1.5;}
+
+  /* Live Stream */
+  .live-wrap{background:#0e0e10;}
+  .live-screen{
+    width:100%;aspect-ratio:16/9;background:#18181b;
+    display:flex;align-items:center;justify-content:center;
+    font-size:44px;position:relative;
+  }
+  .live-badge{
+    position:absolute;top:10px;left:10px;
+    background:#e91916;color:#fff;
+    font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:0.06em;
+  }
+  .live-viewers{
+    position:absolute;top:10px;right:10px;
+    background:rgba(0,0,0,0.7);color:#fff;
+    font-size:12px;padding:3px 8px;border-radius:4px;
+  }
+  .live-chat{background:#18181b;padding:10px 12px;max-height:90px;overflow:hidden;}
+  .live-chat-msg{font-size:13px;margin:0 0 5px;line-height:1.4;}
+  .live-chat-name{font-weight:700;margin-right:5px;}
+  .live-chat-name.purple{color:#9147ff;}
+  .live-chat-name.teal{color:#4fd1c5;}
+  .live-info{padding:10px 14px 14px;border-top:1px solid #222;}
+  .live-title{font-size:16px;font-weight:700;color:#efeff1;margin:0 0 4px;}
+  .live-sub{font-size:13px;color:#adadb8;}
+
+  /* Shorts */
+  .shorts-wrap{background:#000;aspect-ratio:9/14;position:relative;display:flex;align-items:center;justify-content:center;}
+  .shorts-bg-emoji{font-size:72px;opacity:0.25;}
+  .shorts-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%);}
+  .shorts-side{position:absolute;right:12px;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:18px;}
+  .shorts-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;}
+  .shorts-btn-icon{font-size:26px;}
+  .shorts-btn-label{font-size:11px;color:rgba(255,255,255,0.8);}
+  .shorts-info{position:absolute;bottom:14px;left:14px;right:60px;}
+  .shorts-user{font-size:15px;font-weight:800;color:#fff;margin:0 0 5px;}
+  .shorts-desc{font-size:13px;color:rgba(255,255,255,0.85);margin:0;line-height:1.45;}
+  .shorts-music{font-size:12px;color:rgba(255,255,255,0.65);margin-top:6px;}
+
+  /* SNS / Instagram-style */
+  .sns-wrap{background:#1c1c1e;}
+  .sns-header{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;}
+  .sns-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .sns-name{font-size:14px;font-weight:700;color:#fff;}
+  .sns-handle{font-size:12px;color:#8e8e93;}
+  .sns-follow{margin-left:auto;font-size:13px;font-weight:700;color:#4fd1c5;}
+  .sns-post-area{background:#2c2c2e;padding:14px;font-size:15px;color:#e5e5ea;line-height:1.6;}
+  .sns-footer{padding:10px 14px 12px;display:flex;gap:14px;}
+  .sns-action{font-size:20px;cursor:default;}
+  .sns-likes{margin-left:auto;font-size:13px;color:#8e8e93;align-self:center;}
+
+  /* KakaoTalk */
+  .kakao-wrap{background:#a8c8e8;}
+  .kakao-header{
+    background:#7baed4;padding:10px 14px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .kakao-header-title{font-size:15px;font-weight:800;color:#fff;}
+  .kakao-header-count{font-size:13px;color:rgba(255,255,255,0.75);}
+  .kakao-body{padding:12px 10px;display:flex;flex-direction:column;gap:8px;}
+  .kakao-msg-row{display:flex;align-items:flex-end;gap:7px;}
+  .kakao-msg-row.right{flex-direction:row-reverse;}
+  .kakao-face{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .kakao-bubble-wrap{display:flex;flex-direction:column;gap:2px;max-width:75%;}
+  .kakao-sender{font-size:11px;color:#555;padding:0 4px;}
+  .kakao-bubble{
+    background:#fff;border-radius:0 12px 12px 12px;
+    padding:9px 11px;font-size:14px;color:#111;line-height:1.45;
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  }
+  .kakao-msg-row.right .kakao-bubble{background:#fee500;border-radius:12px 0 12px 12px;}
+  .kakao-time{font-size:10px;color:#777;}
+
+  /* News Article */
+  .news-wrap{background:#fff;color:#111;}
+  .news-header{background:#c00;padding:10px 14px;display:flex;align-items:center;gap:8px;}
+  .news-header-logo{font-size:15px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+  .news-header-section{font-size:12px;color:rgba(255,255,255,0.8);margin-left:auto;}
+  .news-breaking{background:#ff0;color:#c00;font-size:11px;font-weight:900;padding:2px 7px;border-radius:2px;margin-left:auto;}
+  .news-body{padding:14px;}
+  .news-category{font-size:12px;font-weight:700;color:#c00;margin:0 0 6px;letter-spacing:0.04em;}
+  .news-headline{font-size:18px;font-weight:900;color:#111;margin:0 0 8px;line-height:1.35;}
+  .news-byline{font-size:12px;color:#888;margin:0 0 10px;}
+  .news-thumb{width:100%;aspect-ratio:16/9;background:#e8e8e8;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:10px;position:relative;overflow:hidden;}
+  .news-thumb-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.55);color:#fff;font-size:11px;padding:4px 8px;}
+  .news-lead{font-size:14px;color:#333;line-height:1.65;margin:0 0 10px;}
+  .news-quote{border-left:3px solid #c00;padding:8px 12px;background:#fff5f5;margin:0 0 10px;font-size:13px;color:#444;line-height:1.5;font-style:italic;}
+  .news-comment-bar{border-top:2px solid #eee;padding:10px 14px;display:flex;align-items:center;gap:8px;background:#f9f9f9;}
+  .news-comment-bar-label{font-size:13px;font-weight:700;color:#333;}
+  .news-comment-count{font-size:13px;color:#c00;font-weight:700;}
+  .news-sample-comments{padding:0 14px 14px;background:#f9f9f9;display:flex;flex-direction:column;gap:8px;}
+  .news-cmt{background:#fff;border-radius:6px;padding:8px 10px;border:1px solid #eee;}
+  .news-cmt-name{font-size:12px;font-weight:700;color:#555;margin-bottom:3px;}
+  .news-cmt-text{font-size:13px;color:#222;line-height:1.4;}
+  .news-cmt-likes{font-size:11px;color:#999;margin-top:4px;}
+
   .prompt-label{
     font-family:var(--font-mono);
     font-size:16px;
@@ -189,6 +265,7 @@
     letter-spacing:0.04em;
     margin:0 0 10px;
   }
+
 
   /* ---- choices ---- */
   .choice-list{display:flex;flex-direction:column;gap:10px;}
@@ -198,7 +275,7 @@
     border:1px solid var(--border-soft);
     color:var(--text-primary);
     border-radius:13px;
-    padding:16px 14px;
+    padding:14px 14px;
     min-height:52px;
     font-size:20px;
     font-family:var(--font-body);
@@ -211,30 +288,29 @@
     appearance:none;
     width:100%;
     box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
   }
-  .choice-btn:hover{background:var(--surface-hover);border-color:rgba(255,255,255,0.16);}
-  .choice-btn:active{transform:scale(0.99);background:var(--surface-hover);}
+  .choice-btn--hero{border-color:rgba(79,209,197,0.45);background:rgba(79,209,197,0.06);}
+  .choice-btn--free{border-color:rgba(242,181,68,0.45);background:rgba(242,181,68,0.06);}
+  .choice-btn--harm{border-color:rgba(255,92,114,0.45);background:rgba(255,92,114,0.06);}
+  .choice-btn:hover{filter:brightness(1.08);}
+  .choice-btn:active{transform:scale(0.99);}
   .choice-btn:focus-visible{outline:3px solid var(--accent-future);outline-offset:2px;}
-
-  /* ---- discuss subscreen ---- */
-  .discuss-box textarea{
-    width:100%;
-    min-height:80px;
-    resize:vertical;
-    background:var(--surface-raised);
-    border:1px solid var(--border-soft);
-    border-radius:12px;
-    color:var(--text-primary);
-    font-family:var(--font-body);
-    font-size:16px;
-    padding:14px;
-    margin:10px 0 12px;
-    box-sizing:border-box;
-    -webkit-appearance:none;
-    appearance:none;
+  .choice-badge{
+    display:inline-block;
+    font-size:12px;
+    font-weight:800;
+    padding:3px 9px;
+    border-radius:999px;
+    letter-spacing:0.02em;
   }
-  .discuss-box textarea:focus-visible{outline:2px solid var(--accent-future);}
-  .discuss-actions{display:flex;flex-direction:column;gap:9px;}
+  .badge-hero{background:rgba(79,209,197,0.2);color:var(--accent-calm);}
+  .badge-free{background:rgba(242,181,68,0.2);color:var(--accent-warn);}
+  .badge-harm{background:rgba(255,92,114,0.2);color:var(--accent-danger);}
+  .choice-text{font-size:16px;color:var(--text-primary);}
+
   .btn{
     border:none;
     border-radius:12px;
@@ -260,32 +336,57 @@
 
   /* ---- outcome ---- */
   .future-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
     font-family:var(--font-mono);
-    font-size:16px;
-    letter-spacing:0.1em;
-    color:var(--accent-future);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    color:#fff;
+    background:var(--accent-future);
     text-transform:uppercase;
-    margin:4px 0 12px;
+    padding:5px 12px;
+    border-radius:999px;
+    margin:4px 0 14px;
   }
+  .future-tag::before{content:"⏩";}
+
   .outcome-card{
-    border-radius:16px;
-    padding:18px 16px;
-    border:1px solid var(--border-soft);
-    border-left:4px solid var(--accent-calm);
+    border-radius:18px;
+    padding:22px 18px;
+    border:2px solid var(--border-soft);
     background:var(--surface-raised);
     margin-bottom:14px;
+    position:relative;
+    overflow:hidden;
   }
-  .outcome-card.harm{border-left-color:var(--accent-danger);}
-  .outcome-card.free{border-left-color:var(--accent-calm);}
-  .outcome-card.hero{border-left-color:var(--accent-future);}
-  .outcome-icon{font-size:30px;margin-bottom:8px;display:block;}
+  .outcome-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;height:4px;
+    background:var(--accent-calm);
+    border-radius:18px 18px 0 0;
+  }
+  .outcome-card.harm{border-color:rgba(255,92,114,0.35);background:rgba(255,92,114,0.07);}
+  .outcome-card.harm::before{background:var(--accent-danger);}
+  .outcome-card.free::before{background:var(--accent-calm);}
+  .outcome-card.hero{border-color:rgba(124,140,255,0.35);background:rgba(124,140,255,0.07);}
+  .outcome-card.hero::before{background:var(--accent-future);}
+
+  .outcome-icon{font-size:34px;margin-bottom:10px;display:block;}
   .outcome-quote{
     font-size:16px;
     color:var(--text-faint);
     margin:0 0 10px;
     font-style:normal;
   }
-  .outcome-text{font-size:17px;margin:0;color:var(--text-primary);}
+  .outcome-text{
+    font-size:18px;
+    line-height:1.65;
+    margin:0;
+    color:var(--text-primary);
+  }
   .legal-tag{
     display:inline-block;
     margin-top:12px;
@@ -314,45 +415,70 @@
   .spacer{flex:1;}
 
   /* ---- ending ---- */
-  .tier-card{
-    text-align:center;
-    padding:22px 16px;
-    border-radius:16px;
-    background:var(--surface-raised);
-    border:1px solid var(--border-soft);
-    margin-bottom:16px;
-  }
-  .tier-emoji{font-size:42px;display:block;margin-bottom:8px;}
-  .tier-label{font-size:24px;font-weight:800;margin:0 0 8px;}
-  .tier-msg{font-size:16px;color:var(--text-muted);margin:0;}
 
-  .epilogue-head{margin:2px 0 12px;}
-  .epilogue-head .future-tag{margin:0 0 6px;}
-  .epilogue-head h3{font-size:24px;margin:0 0 6px;font-weight:800;}
-  .epilogue-head p{font-size:16px;color:var(--text-muted);margin:0;}
-  .epilogue-list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
-  .epilogue-card{
-    background:var(--surface-raised);
-    border:1px solid var(--border-soft);
-    border-left:3px solid var(--accent-future);
-    border-radius:14px;
-    padding:14px 15px;
+  .epilogue-head{margin:16px 0 14px;text-align:center;}
+  .epilogue-head .future-tag{
+    font-size:13px;
+    letter-spacing:0.14em;
+    color:var(--accent-future);
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:6px;
   }
+  .epilogue-head h3{font-size:22px;margin:0 0 6px;font-weight:800;}
+  .epilogue-head p{font-size:15px;color:var(--text-muted);margin:0;}
+  .epilogue-list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+
+  .epilogue-card{
+    background:linear-gradient(135deg, rgba(124,140,255,0.18) 0%, rgba(124,140,255,0.06) 100%);
+    border:2px solid rgba(124,140,255,0.45);
+    border-radius:20px;
+    padding:22px 20px;
+    box-shadow:0 0 28px rgba(124,140,255,0.18), 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .epilogue-card.harm{
+    background:linear-gradient(135deg, rgba(255,92,114,0.18) 0%, rgba(255,92,114,0.06) 100%);
+    border-color:rgba(255,92,114,0.5);
+    box-shadow:0 0 28px rgba(255,92,114,0.18), 0 8px 24px rgba(0,0,0,0.3);
+  }
+
   .epilogue-tag{
     display:inline-block;
     font-family:var(--font-mono);
-    font-size:16px;
+    font-size:13px;
+    letter-spacing:0.06em;
     color:var(--accent-future);
-    background:rgba(124,140,255,0.14);
-    padding:3px 8px;
+    background:rgba(124,140,255,0.18);
+    padding:5px 11px;
     border-radius:999px;
-    margin-bottom:8px;
+    margin-bottom:14px;
   }
-  .epilogue-title{font-size:16px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:7px;}
-  .epilogue-title .epilogue-icon{font-size:24px;}
-  .epilogue-text{font-size:16px;color:var(--text-muted);margin:0;}
-  .epilogue-card .legal-tag{margin-top:10px;}
-  .epilogue-disclaimer{font-size:13px;color:var(--text-faint);margin:0 0 20px;}
+  .epilogue-card.harm .epilogue-tag{
+    color:var(--accent-danger);
+    background:rgba(255,92,114,0.18);
+  }
+  .epilogue-time-label{
+    font-size:40px;
+    font-weight:900;
+    letter-spacing:-0.03em;
+    display:block;
+    margin-bottom:6px;
+    background:linear-gradient(90deg, #fff 0%, var(--accent-future) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .epilogue-card.harm .epilogue-time-label{
+    background:linear-gradient(90deg, #fff 0%, var(--accent-danger) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  .epilogue-title{font-size:18px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  .epilogue-title .epilogue-icon{font-size:26px;}
+  .epilogue-text{font-size:16px;color:var(--text-primary);margin:0;line-height:1.65;}
+  .epilogue-card .legal-tag{margin-top:14px;font-size:13px;}
+  .epilogue-disclaimer{font-size:13px;color:var(--text-faint);margin:0 0 20px;text-align:center;}
 
   .tips-card{
     background:var(--surface-raised);
@@ -363,14 +489,6 @@
   .tips-card h3{font-size:16px;margin:0 0 10px;}
   .tips-card ol{margin:0;padding-left:18px;font-size:16px;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;}
 
-  .resource-note{
-    font-size:15px;
-    color:var(--text-faint);
-    background:var(--surface-raised);
-    border-radius:12px;
-    padding:12px 14px;
-    margin-bottom:18px;
-  }
 
   .page-foot{
     text-align:center;
@@ -381,7 +499,6 @@
 
   @media (prefers-reduced-motion: reduce){
     .screen.fade{animation:none;}
-    .gauge-marker{transition:none;}
     .dot{transition:none;}
   }
 
@@ -414,11 +531,6 @@
       <span>future.sim</span>
       <div class="phone-dots" id="roundDots"></div>
     </div>
-    <div class="gauge-row">
-      <span class="gauge-tag teal">공감</span>
-      <div class="gauge-track"><div class="gauge-marker" id="gaugeMarker"></div></div>
-      <span class="gauge-tag danger">폭력</span>
-    </div>
     <div class="screen fade" id="screen"></div>
   </div>
 
@@ -435,12 +547,16 @@
       title:'주말 브이로그 · 처음 가본 카페',
       excerpt:'오늘은 동네에 새로 생긴 카페에 다녀왔어요! 분위기가 너무 좋아서 오래 머물렀네요 ☕',
       choices:[
-        { text:'난 이 영상 재미없던데.', type:'free', icon:'🌱',
-          outcome:'민지는 그 댓글을 보고 잠깐 아쉬웠지만, 그렇다고 영상 올리기를 그만두지는 않았어요. 좋아하는 사람도, 별로인 사람도 있는 거니까요 — 의견 하나로 세상이 끝나지는 않아요.' },
+        { text:'영상 잘 봤어요! 저도 가보고 싶어요 😊', type:'hero', icon:'🌟',
+          outcome:'민지는 그 댓글을 보고 환하게 웃으며 다음 영상도 올렸어요.',
+          why:'진심 어린 응원 한 마디가 상대방에게 계속 도전할 용기를 줄 수 있어요.' },
+        { text:'영상 잘 봤어요 😊 다음엔 카페 위치랑 영업시간도 알려주시면 더 좋을 것 같아요!', type:'free', icon:'🌱',
+          outcome:'민지는 그 댓글을 보고 다음 영상에서 위치 정보를 추가했어요.',
+          why:'칭찬과 함께 구체적인 제안을 담은 댓글은 상대방이 더 성장하는 데 도움이 돼요.' },
         { text:'넌 진짜 못생겼다.', type:'harm', severity:1, icon:'💼', future:'20년 후',
-          outcome:'민지는 외모를 평가하는 댓글을 볼 때마다 영상 올리기가 무서워졌어요. 1년 뒤, 결국 채널 운영을 그만뒀습니다. 20년 후, 당신은 작은 회사의 채용 면접 자리에 앉아 있었어요. 면접관이 화면에 띄운 건 학창 시절 캡처돼 떠돌던 ‘악플 모음’ 게시물 — 당신의 옛 닉네임과 댓글이 그대로 남아 있었죠. 공교롭게도 그 면접관은 그 시절 영상을 올리던 민지였습니다. 면접은 그대로 끝났어요.',
+          outcome:'민지는 외모 댓글을 볼 때마다 영상 올리기가 무서워졌고, 결국 채널을 그만뒀어요. 20년 후, 당신이 취업 면접을 보는데 면접관이 화면을 보여줬어요. 학창 시절 당신이 남긴 악플 캡처였고, 공교롭게도 면접관이 민지였습니다. 면접은 그대로 끝났어요.',
           legalTag:'모욕죄(형법 311조)에 해당할 수 있어요',
-          why:'외모는 그 사람이 스스로 선택하지 않은 특성이에요. 평가의 대상이 아니라 존중받아야 할 부분이에요.' }
+          why:'외모는 스스로 고를 수 없는 거예요. 그걸 가지고 놀리는 건 큰 상처가 돼요.' }
       ]
     },
     {
@@ -448,33 +564,31 @@
       title:'롤 랭크 챌린지 LIVE',
       excerpt:'오늘 다이아 가는 거 보여드립니다! 같이 가요 여러분 🔥',
       choices:[
-        { text:'다시는 방송하지 마.', type:'discuss', icon:'💬' },
-        { text:'실망했어요.', type:'free', icon:'🌱',
-          outcome:'도현은 그 댓글을 보고 조금 신경 쓰였지만, 자신의 방송 스타일을 바꾸지는 않았어요. 누군가는 실망할 수도, 누군가는 좋아할 수도 있어요 — 솔직한 감정 표현 자체는 괜찮습니다.' }
-      ],
-      discuss:{
-        withReason:{
-          outcome:'도현은 구체적인 피드백 덕분에 방송 진행 방식을 바꿨고, 다음 방송이 더 좋아졌다는 댓글이 달렸어요.',
-          type:'free', icon:'🌱'
-        },
-        withoutReason:{
-          outcome:'비슷한 댓글이 수백 개 달리면서 도현은 무엇이 문제인지조차 알 수 없었어요. 결국 지쳐서 한 달간 방송을 쉬었습니다. 20년 후, 당신도 작은 채널을 운영하는 크리에이터가 됐어요. 그런데 첫 방송날 한 시청자가 댓글창에 캡처본을 띄웠습니다 — 학창 시절 아무 이유 없이 “다시는 방송하지 마”라고 남겼던 당신의 옛 댓글이었어요. 그 한마디로 첫 방송은 똑같은 악플로 도배됐습니다.',
-          type:'harm', severity:1, icon:'🎬', future:'20년 후',
-          why:'구체적인 이유 없는 비난은 받는 사람이 무엇을 고쳐야 할지조차 알 수 없게 해요. 그리고 그 댓글은 사라지지 않고 어딘가에 남아있어요.'
-        }
-      }
+        { text:'오늘도 열심히 하시네요! 응원해요!', type:'hero', icon:'🌟',
+          outcome:'도현은 응원 댓글을 보고 더 신나서 방송을 이어갔어요.',
+          why:'응원 한 마디가 누군가에게는 포기하지 않을 이유가 돼요.' },
+        { text:'오늘 후반부 한타 판단이 좀 아쉬웠어요! 다음엔 시야 관리 더 보여주시면 좋겠어요 👍', type:'free', icon:'🌱',
+          outcome:'도현은 그 댓글을 보고 다음 방송에서 시야 관리 설명을 추가했어요.',
+          why:'무엇이 아쉬웠는지 이유를 적은 피드백은 상대방이 실제로 발전하는 데 도움이 돼요.' },
+        { text:'바보! 어떻게 그걸 지냐! 다시는 방송하지마!', type:'harm', severity:1, icon:'🎬', future:'20년 후',
+          outcome:'같은 댓글이 수백 개 달리면서 도현은 한 달간 방송을 쉬었어요. 20년 후, 당신도 유튜브를 시작했는데 첫 방송날 누군가 당신의 옛 댓글 캡처를 올렸어요. "다시는 방송하지 마"라는 그 말이 그대로 당신에게 돌아왔습니다.',
+          why:'이유 없이 그만하라는 말은 받는 사람에게 큰 상처가 돼요. 댓글은 사라지지 않고 남아 있어요.' }
+      ]
     },
     {
       id:3, platform:'쇼츠', icon:'💃', creator:'하늘', time:'어제',
       title:'5초 댄스 챌린지 도전!',
       excerpt:'요즘 유행하는 챌린지 따라해봤어요! 다들 한 번씩 해보세요~',
       choices:[
-        { text:'나는 너랑 생각이 달라.', type:'free', icon:'🌱',
-          outcome:'하늘은 다양한 의견을 보는 데 익숙해요. 서로 다른 생각은 대화의 시작이 될 수 있어요.' },
-        { text:'죽어라.', type:'harm', severity:2, icon:'🧾', future:'30년 후',
-          outcome:'하늘은 그 댓글을 캡처해 경찰에 신고했어요. 정보통신망법 위반 혐의로 IP 추적이 시작됐고, 부모님께 연락이 갔습니다. 사건은 소년보호처분으로 마무리됐지만 기록은 사라지지 않았어요. 30년 후, 공무원 임용을 앞두고 진행된 신원조회 과정에서 그 기록이 다시 드러났고, 합격은 취소됐습니다.',
-          legalTag:'협박·모욕죄로 형사처벌 대상이 될 수 있어요',
-          why:'생명을 위협하는 말은 표현의 자유로 보호되지 않는 명백한 협박이에요.' }
+        { text:'춤 진짜 잘 춘다! 나도 따라해봐야겠어 🔥', type:'hero', icon:'🌟',
+          outcome:'하늘은 그 댓글을 보고 더 많은 영상을 올리기 시작했어요.',
+          why:'칭찬 한 마디가 누군가의 꿈을 계속 이어가게 해줄 수 있어요.' },
+        { text:'동작이 빨라서 따라하기 좀 어려웠어요! 다음엔 슬로우 버전도 올려주시면 좋겠어요 😊', type:'free', icon:'🌱',
+          outcome:'하늘은 그 댓글을 보고 슬로우 버전 영상을 추가로 올렸고 조회수가 더 올랐어요.',
+          why:'구체적인 개선 제안이 담긴 댓글은 창작자에게 가장 도움이 되는 피드백이에요.' },
+        { text:'춤도 정말 못추고 얼굴은 더 별로네. 방송 왜 하심?', type:'harm', severity:1, icon:'👶', future:'20년 후',
+          outcome:'하늘은 그 댓글을 보고 한동안 영상을 올리지 못했어요. 20년 후, 당신의 자녀가 학교에서 외모 때문에 친구들에게 놀림을 받았어요. 면담 자리에서 선생님 말씀을 들으며 그 시절 자신이 남긴 댓글이 떠올랐습니다.',
+          why:'외모를 가지고 하는 말은 상대방이 가장 오래 기억하는 상처가 돼요.' }
       ]
     },
     {
@@ -482,12 +596,16 @@
       title:'(익명) 오늘 있었던 일',
       excerpt:'그냥 오늘 좀 힘든 하루였어서 끄적여봐요...',
       choices:[
-        { text:'싫어요.', type:'free', icon:'🌱',
-          outcome:'그냥 “싫어요” 표시는 지우에게 큰 영향을 주지 않았어요. 취향은 다를 수 있으니까요.' },
-        { text:'이 사람 학교폭력 가해자래.', type:'harm', severity:2, icon:'⚖️', future:'20년 후',
-          outcome:'사실은 다른 학교 동명이인의 이야기였어요. 지우는 1년 동안 친구들의 따돌림을 견뎌야 했어요. 지우는 그 시간을 잊지 않았고, 변호사가 되어 있었습니다. 20년 후 동창회에서 우연히 마주쳤을 때, 지우는 그제서야 그날의 명예훼손 건에 대해 정식으로 법적 절차를 알아보고 있다고 말했어요.',
-          legalTag:'사실 확인 없는 글은 명예훼손죄가 될 수 있어요',
-          why:'확인되지 않은 이야기를 옮기는 것만으로도 누군가의 평판과 일상을 무너뜨릴 수 있어요.' }
+        { text:'힘내! 무슨 일이든 잘 될 거야 😊', type:'hero', icon:'🌟',
+          outcome:'지우는 그 댓글을 보고 마음이 조금 나아졌어요.',
+          why:'힘든 사람에게 건네는 따뜻한 말 한 마디는 생각보다 훨씬 큰 힘이 돼요.' },
+        { text:'많이 힘들었겠다. 괜찮으면 나중에 이야기해줘.', type:'free', icon:'🌱',
+          outcome:'지우는 그 댓글을 보고 혼자가 아니라는 느낌이 들었어요.',
+          why:'감정을 강요하지 않으면서 곁에 있어준다는 걸 전하는 댓글은 상대방에게 편안함을 줄 수 있어요.' },
+        { text:'힘들긴 뭐가 힘드니 너 학교폭력 가해자라며!', type:'harm', severity:2, icon:'⚖️', future:'20년 후',
+          outcome:'사실은 완전히 다른 사람 이야기였어요. 지우는 1년 동안 친구들에게 오해를 받으며 힘든 시간을 보냈어요. 20년 후, 변호사가 된 지우는 그 소문을 퍼뜨린 사람을 법적으로 해결하려 하고 있어요.',
+          legalTag:'확인 안 된 소문을 퍼뜨리면 명예훼손죄가 될 수 있어요',
+          why:'확인도 안 한 소문을 퍼뜨리면 아무 잘못도 없는 사람이 큰 피해를 입어요.' }
       ]
     },
     {
@@ -495,16 +613,33 @@
       title:'우리 반 단톡방',
       excerpt:'(서연이가 SNS에 올린 사진을 두고 친구들이 이야기 중)',
       choices:[
-        { text:'얘 얼굴 진짜 역겹다.', type:'harm', severity:1, icon:'👶', future:'20년 후',
-          outcome:'그 한마디는 캡처되어 학교 전체에 퍼졌고, 서연은 한동안 등교를 거부했어요. 20년 후, 당신은 부모가 되어 있었습니다. 어느 날 자녀의 단체 채팅방을 우연히 보게 됐는데, 똑같은 말로 친구를 놀리는 대화가 있었어요. 자녀를 혼내려던 순간, 문득 그 옛날 당신의 단톡방이 떠올랐습니다.',
-          why:'외모는 그 사람이 스스로 선택하지 않은 특성이에요. 평가의 대상이 아니라 존중받아야 할 부분이에요.' },
-        { text:'친구들아 얘 SNS 가서 댓글 달자.', type:'harm', severity:2, icon:'📤', future:'20년 후',
-          outcome:'단체 채팅방 캡처가 통째로 학교에 전달되며 ‘주도자’로 분류된 당신은 더 무거운 처분을 받았어요. 20년 후, 입사한 회사의 신입 동기가 그 시절 캡처본을 우연히 다시 찾아 SNS에 올렸고, 같은 부서 동료들 사이에 빠르게 퍼졌습니다. 그날 이후 회사에서의 평판은 예전 같지 않았습니다.',
-          legalTag:'집단 사이버불링 선동은 더 무거운 책임이 따라요',
-          why:'혼자였다면 하지 않았을 행동도 “같이 하자”는 말 한마디로 집단 괴롭힘이 시작돼요.' },
-        { text:'(댓글을 달지 않고, 대화를 캡처해 선생님께 알린다)', type:'hero', icon:'🛡️', future:'20년 후',
-          outcome:'당신은 대화를 캡처해 선생님께 알렸어요. 서연은 보호받았고, 단체 채팅방의 괴롭힘은 빠르게 멈췄습니다. 20년 후, 우연히 들른 카페에서 서연을 다시 만났어요. 서연은 그날을 또렷이 기억하고 있었고, “그때 네가 말해줘서 정말 고마웠어”라고 말했습니다.',
-          why:'방관하지 않고 행동하는 것도 디지털 시민의 중요한 역할이에요.' }
+        { text:'야 그만해. 서연이가 보면 기분 나쁘잖아. 우리 이러면 안 되지 않아?', type:'hero', icon:'🛡️',
+          outcome:'서연은 보호받았고 괴롭힘이 빠르게 멈췄어요.',
+          why:'나쁜 상황을 보고 직접 말려주는 건 가장 용기 있는 행동이에요.' },
+        { text:'굳이 이렇게까지 해야 해..? (읽고 아무것도 안 함)', type:'free', icon:'🌱',
+          outcome:'대화는 흐지부지됐지만 서연은 여전히 그 채팅방이 있다는 걸 몰랐어요.',
+          why:'나쁜 걸 알면서도 침묵하면 결국 방관자가 돼요. 말리거나 신고하면 더 확실하게 도울 수 있어요.' },
+        { text:'ㅋㅋㅋ 진짜? 얼른 캡처해봐 나도 보내줘', type:'harm', severity:2, icon:'📤', future:'20년 후',
+          outcome:'사진이 반 전체로 퍼졌고 서연은 한동안 학교에 나오지 못했어요. 채팅방 캡처가 선생님께 전달됐고 가담한 모두가 학교폭력대책심의위원회에 넘겨졌어요.',
+          legalTag:'함께하는 사이버불링 선동은 더 무거운 책임이 따라요',
+          why:'장난처럼 보여도 사진을 퍼뜨리는 건 엄연한 사이버폭력이에요. "나도 보내줘" 한 마디가 피해를 훨씬 크게 만들어요.' }
+      ]
+    },
+    {
+      id:6, platform:'스포츠 뉴스', icon:'⚽', creator:'스포츠코리아', time:'방금',
+      title:'[속보] 한국 vs 브라질 0:3 패배... 16강 탈락',
+      excerpt:'2026 FIFA 월드컵 조별리그 최종전에서 대한민국 대표팀이 브라질에 0대 3으로 패하며 16강 진출에 실패했다.',
+      choices:[
+        { text:'선수들 진짜 수고했어요ㅠㅠ 이기고 싶었을 텐데 얼마나 속상하겠어요 💙', type:'hero', icon:'🌟',
+          outcome:'선수들은 팬들의 응원 댓글에서 힘을 얻었어요.',
+          why:'결과가 아쉬워도 최선을 다한 사람의 마음을 헤아리는 댓글은 진짜 응원이에요.' },
+        { text:'전반 수비 라인이 너무 올라와서 역습에 취약했던 것 같아요. 다음 경기엔 전술 보완을 기대해봐요!', type:'free', icon:'🌱',
+          outcome:'비슷한 분석 댓글들이 많이 달렸고 기자가 후속 기사에서 이 의견을 인용했어요.',
+          why:'감정 대신 경기 내용을 객관적으로 분석한 댓글은 선수나 팬 모두에게 도움이 되는 좋은 의견이에요.' },
+        { text:'저 선수들 뭐 하는 거임? 국대 자격 없음 당장 다 잘라라', type:'harm', severity:2, icon:'⚽', future:'20년 후',
+          outcome:'선수들은 그 댓글들을 보게 됐어요. 수천 개의 비슷한 댓글이 쌓이면서 한 선수는 결국 SNS를 닫았어요. 20년 후, 당신은 회사에서 SNS를 담당하게 됐는데 과거 악플 이력이 문제가 됐습니다.',
+          legalTag:'특정인을 향한 모욕적 표현은 모욕죄가 될 수 있어요',
+          why:'경기 결과에 화가 나더라도 선수를 "잘라라", "자격 없다"는 식으로 공격하는 건 사이버폭력이에요. 선수들도 화면 너머의 사람이에요.' }
       ]
     }
   ];
@@ -512,43 +647,41 @@
   var EPILOGUES_BAD = [
     {
       icon:'🎥', tag:'악성 댓글의 부메랑',
-      title:'유튜브 크리에이터가 된 현우',
-      text:'학창 시절 즐겨 달던 악성 댓글 — 10년 후, 본인이 직접 영상을 올리는 크리에이터가 되고 나서야 그 댓글들의 무게를 알게 됐어요. 어느 날 한 시청자가 댓글창에 캡처본을 올렸습니다. 다름 아닌 현우가 학생 때 다른 크리에이터에게 남겼던 악성 댓글이었어요. 그날 이후 현우의 채널에는 비슷한 댓글이 쏟아졌습니다.'
+      timeLabel:'10년 후',
+      text:'당신은 유튜브 채널을 열었어요. 열심히 영상을 올렸는데, 어느 날 댓글창에 캡처본 하나가 올라왔어요. 학창 시절 당신이 다른 크리에이터에게 남겼던 악성 댓글이었어요. 그날 이후 당신의 채널에는 비슷한 댓글들이 쏟아졌고, 당신은 그제서야 그 댓글이 얼마나 아팠을지 알게 됐어요.'
     },
     {
       icon:'⭐', tag:'과거 악플 폭로',
-      title:'아이돌로 데뷔한 소은',
-      text:'데뷔 5년 차, 중학생 때 SNS에 달았던 악성 댓글 캡처본이 온라인에 퍼지면서 큰 논란이 됐어요. 결국 활동을 중단하고 그룹에서 하차했고, 직접 사과문을 올려야 했습니다. “그땐 그냥 장난이라고 생각했어요”라는 한 줄이 가장 많이 회자됐죠.'
+      timeLabel:'10년 후',
+      text:'당신은 꿈꾸던 일을 하게 됐어요. 그런데 어느 날 SNS에 오래된 캡처본이 올라왔습니다. 학창 시절 당신이 남겼던 악성 댓글들이었어요. 결국 당신은 공개 사과문을 써야 했고, 힘들게 쌓아온 것들이 흔들리기 시작했어요. "그땐 그냥 장난이라고 생각했는데…"라는 말이 입 안에서만 맴돌았습니다.'
     },
     {
-      icon:'💼', tag:'디지털 성범죄',
-      title:'입사를 앞두고 있던 재민',
-      text:'중학생 때 친구의 얼굴을 합성한 가짜 성적 이미지를 만들어 단체 채팅방에 퍼뜨린 적이 있었어요. 그 일은 수사 기록으로 남았고, 합격 통보를 받았던 회사는 인성·이력 검증 과정에서 이 사실을 확인한 뒤 채용을 취소했습니다.',
-      legalTag:'허위영상물(딥페이크) 제작·반포는 성폭력처벌법 위반으로 처벌받을 수 있어요'
+      icon:'💼', tag:'디지털 기록은 사라지지 않아요',
+      timeLabel:'20년 후',
+      text:'당신은 원하던 회사에 최종 합격했어요. 입사일만 기다리던 어느 날, 회사에서 연락이 왔어요. 학창 시절 당신이 온라인에 올렸던 글이 조회됐고, 채용이 취소됐다는 내용이었어요. 인터넷에 남긴 기록은 시간이 지나도 사라지지 않는다는 걸 그때서야 실감했습니다.',
+      legalTag:'온라인에 올린 글과 이미지는 법적 책임으로 이어질 수 있어요'
     }
   ];
 
   var EPILOGUES_GOOD = [
     {
       icon:'🌱', tag:'선플의 보답',
-      title:'취업 면접을 보던 유나',
-      text:'학창 시절 친구들이 악플을 달 때도, 유나는 항상 진심 어린 응원 댓글을 남겼어요. 10년 후, 유나가 지원한 회사의 면접 자리에서 면접관이 물었습니다. “혹시 학생 때 OO 채널에 댓글 다신 적 있으세요?” 알고 보니 그 면접관은 그 시절 유나에게 응원을 받았던 크리에이터였고, 유나의 댓글들을 또렷이 기억하고 있었어요. 그날 유나는 합격 통지를 받았습니다.'
+      timeLabel:'10년 후',
+      text:'당신은 취업 면접을 보게 됐어요. 면접관이 뜻밖의 질문을 했어요. "혹시 학창 시절에 OO 채널에 댓글을 다신 분 맞으세요?" 알고 보니 그 면접관은 당신에게 응원 댓글을 받았던 크리에이터였어요. "그 댓글이 포기하지 않게 해줬어요"라고 했습니다. 당신은 그날 합격 통보를 받았어요.'
     },
     {
       icon:'☕', tag:'신뢰의 보답',
-      title:'작은 카페를 운영하는 정훈',
-      text:'학창 시절, 친구들이 한 크리에이터에게 몰려가 악플을 달 때도 정훈은 항상 따뜻한 댓글을 남겼어요. 10년 후, 작은 카페를 차린 정훈에게 어느 날 단골손님이 찾아왔습니다. 바로 그 시절 정훈의 댓글에 힘을 얻었던 그 크리에이터였어요. 그는 자신의 채널에 정훈의 카페를 소개했고, 가게는 그 주 내내 사람들로 북적였습니다.'
+      timeLabel:'10년 후',
+      text:'당신은 작은 가게를 열었어요. 어느 날 오랜 단골손님이 찾아와 말했어요. "학창 시절에 제 영상에 항상 따뜻한 댓글 달아주신 분 맞죠?" 그 손님은 이제 제법 유명한 크리에이터였어요. 그는 자신의 채널에 당신의 가게를 소개했고, 그 주 내내 손님이 가득 찼어요.'
     },
     {
       icon:'🎸', tag:'꾸준함의 보답',
-      title:'오디션을 본 하림',
-      text:'학창 시절 동네 작은 밴드의 공연 영상마다 하림은 빠짐없이 응원 댓글을 남겼어요. 10년 후, 제법 이름이 알려진 팀이 된 그 밴드가 멤버 모집 오디션을 열었습니다. 지원자 명단에서 익숙한 닉네임을 발견한 멤버들은 “이 분, 그때 그 댓글 다신 분 아니야?”라며 반가워했어요. 하림은 그렇게 밴드의 새 멤버가 됐습니다.'
+      timeLabel:'10년 후',
+      text:'당신은 좋아하는 밴드의 오디션에 지원했어요. 지원자 명단을 보던 밴드 멤버 중 한 명이 반갑게 외쳤어요. "이 분! 항상 응원 댓글 달아주시던 분 아니야?" 학창 시절 꾸준히 남긴 댓글들을 그들은 기억하고 있었어요. 당신은 그렇게 밴드의 새 멤버가 됐습니다.'
     }
   ];
-
   var screenEl = document.getElementById('screen');
   var dotsEl = document.getElementById('roundDots');
-  var gaugeEl = document.getElementById('gaugeMarker');
 
   var state = { empathy:0, harm:0, round:0, history:[], order:[] };
 
@@ -586,18 +719,11 @@
     dotsEl.innerHTML = html;
   }
 
-  function updateGauge(){
-    var diff = state.empathy - state.harm;
-    var pct = Math.max(-1, Math.min(1, diff/6));
-    var left = 50 + pct*42;
-    gaugeEl.style.left = left + '%';
-  }
 
   function applyScore(choice){
     if(choice.type === 'free'){ state.empathy += 1; }
     else if(choice.type === 'hero'){ state.empathy += 2; }
     else if(choice.type === 'harm'){ state.harm += (choice.severity || 1); }
-    updateGauge();
   }
 
   // ---------------- Screens ----------------
@@ -625,19 +751,145 @@
   }
 
   function postCardHtml(round){
-    return (
-      '<div class="post-card">' +
-        '<div class="post-meta">' +
-          '<div class="post-avatar">' + round.icon + '</div>' +
-          '<div class="post-meta-text">' +
-            '<span class="post-creator">' + escapeHtml(round.creator) + '</span>' +
-            '<span class="post-sub">' + escapeHtml(round.platform) + ' · ' + escapeHtml(round.time) + '</span>' +
+    if(round.id === 1){
+      // YouTube
+      return '<div class="mock-wrap yt-wrap">' +
+        '<div class="yt-thumb">' +
+          '<div class="yt-thumb-overlay"></div>' +
+          '<span style="font-size:52px;z-index:0;">☕</span>' +
+          '<div class="yt-thumb-play">▶</div>' +
+          '<span class="yt-time-badge">8:34</span>' +
+        '</div>' +
+        '<div class="yt-info">' +
+          '<p class="yt-title">주말 브이로그 · 처음 가본 카페 ☕ | 동네 숨은 카페 탐방</p>' +
+          '<div class="yt-meta">' +
+            '<div class="yt-avatar">🎥</div>' +
+            '<span class="yt-channel">민지의 일상 vlog</span>' +
+            '<span class="yt-stats">조회수 1,240 · 3시간 전</span>' +
+          '</div>' +
+          '<p class="yt-desc">오늘은 동네에 새로 생긴 카페에 다녀왔어요! 인테리어가 너무 예뻐서 오래 있었어요 ㅎㅎ 혼자 가기 좋은 곳 추천드려요~</p>' +
+        '</div>' +
+      '</div>';
+    }
+    if(round.id === 2){
+      // Live Stream
+      return '<div class="mock-wrap live-wrap">' +
+        '<div class="live-screen">' +
+          '<span style="font-size:52px;">🎮</span>' +
+          '<span class="live-badge">🔴 LIVE</span>' +
+          '<span class="live-viewers">👁 3,847명 시청 중</span>' +
+        '</div>' +
+        '<div class="live-chat">' +
+          '<p class="live-chat-msg"><span class="live-chat-name purple">서연팬클럽</span>도현아 파이팅!!!</p>' +
+          '<p class="live-chat-msg"><span class="live-chat-name teal">게임왕123</span>ㅋㅋㅋ 이번엔 진짜 될 듯</p>' +
+          '<p class="live-chat-msg"><span class="live-chat-name" style="color:#f6c90e">별빛하늘</span>오늘 컨디션 좋아 보여요!</p>' +
+        '</div>' +
+        '<div class="live-info">' +
+          '<p class="live-title">🔥 롤 다이아 챌린지 DAY 7 — 오늘은 무조건 간다</p>' +
+          '<p class="live-sub">도현 Gaming · 팔로워 12.4만</p>' +
+        '</div>' +
+      '</div>';
+    }
+    if(round.id === 3){
+      // YouTube style
+      return '<div class="mock-wrap yt-wrap">' +
+        '<div class="yt-thumb">' +
+          '<div class="yt-thumb-overlay"></div>' +
+          '<span style="font-size:52px;z-index:0;">💃</span>' +
+          '<div class="yt-thumb-play">▶</div>' +
+          '<span class="yt-time-badge">0:07</span>' +
+        '</div>' +
+        '<div class="yt-info">' +
+          '<p class="yt-title">5초 댄스 챌린지 도전해봤어요🔥 저 잘한 거 맞죠?? #댄스챌린지 #하늘댄스</p>' +
+          '<div class="yt-meta">' +
+            '<div class="yt-avatar">💃</div>' +
+            '<span class="yt-channel">하늘_댄스</span>' +
+            '<span class="yt-stats">조회수 24.6만 · 어제</span>' +
+          '</div>' +
+          '<p class="yt-desc">요즘 유행하는 챌린지 따라해봤어요! 🔥 여러분도 한 번씩 해보세요~ 댓글로 어떤지 알려주세요ㅎㅎ<br>🎵 NewJeans - Hype Boy (Remix)</p>' +
+        '</div>' +
+      '</div>';
+    }
+    if(round.id === 4){
+      // SNS / Instagram-style
+      return '<div class="mock-wrap sns-wrap">' +
+        '<div class="sns-header">' +
+          '<div class="sns-avatar">📱</div>' +
+          '<div>' +
+            '<p class="sns-name">지우_daily</p>' +
+            '<p class="sns-handle">@jiwoo._.log</p>' +
+          '</div>' +
+          '<span class="sns-follow">팔로잉</span>' +
+        '</div>' +
+        '<div class="sns-post-area">' +
+          '😮‍💨 오늘 진짜 힘든 하루였어...<br>' +
+          '학교에서 갑자기 친구한테 서운한 말 들었는데<br>' +
+          '그냥 집에 와서 이불 속에 있고 싶다<br><br>' +
+          '별거 아닌 거 같은데 왜 이렇게 마음이 무겁지..' +
+        '</div>' +
+        '<div class="sns-footer">' +
+          '<span class="sns-action">🤍</span>' +
+          '<span class="sns-action">💬</span>' +
+          '<span class="sns-action">📤</span>' +
+          '<span class="sns-likes">좋아요 47개</span>' +
+        '</div>' +
+      '</div>';
+    }
+    if(round.id === 5){
+      // KakaoTalk group chat
+      return '<div class="mock-wrap kakao-wrap">' +
+        '<div class="kakao-header">' +
+          '<span class="kakao-header-title">💬 6학년 2반 단톡방</span>' +
+          '<span class="kakao-header-count">28명</span>' +
+        '</div>' +
+        '<div class="kakao-body">' +
+          '<div class="kakao-msg-row">' +
+            '<div class="kakao-face">😊</div>' +
+            '<div class="kakao-bubble-wrap"><span class="kakao-sender">수현</span><div class="kakao-bubble">야 방금 서연이 인스타 봤어?<br>사진 올렸던데</div></div>' +
+            '<span class="kakao-time">오후 4:13</span>' +
+          '</div>' +
+          '<div class="kakao-msg-row">' +
+            '<div class="kakao-face">😏</div>' +
+            '<div class="kakao-bubble-wrap"><span class="kakao-sender">민재</span><div class="kakao-bubble">ㅋㅋ 봤음 어떡함</div></div>' +
+            '<span class="kakao-time">오후 4:13</span>' +
+          '</div>' +
+          '<div class="kakao-msg-row right">' +
+            '<div class="kakao-bubble-wrap"><div class="kakao-bubble">나도 방금 봤어</div></div>' +
+            '<span class="kakao-time">오후 4:14</span>' +
           '</div>' +
         '</div>' +
-        '<p class="post-title">' + escapeHtml(round.title) + '</p>' +
-        '<p class="post-excerpt">' + escapeHtml(round.excerpt) + '</p>' +
-      '</div>'
-    );
+      '</div>';
+    }
+    if(round.id === 6){
+      // Sports News Article
+      return '<div class="mock-wrap news-wrap">' +
+        '<div class="news-header">' +
+          '<span class="news-header-logo">⚽ 스포츠코리아</span>' +
+          '<span class="news-breaking">속보</span>' +
+          '<span class="news-header-section">국제축구</span>' +
+        '</div>' +
+        '<div class="news-body">' +
+          '<p class="news-category">FIFA 월드컵 2026</p>' +
+          '<p class="news-headline">한국 vs 브라질 0:3 패배… 16강 진출 좌절</p>' +
+          '<p class="news-byline">스포츠코리아 기자 | 2026.06.25 오전 02:47</p>' +
+          '<div class="news-thumb">' +
+            '<span>🏟️</span>' +
+            '<div class="news-thumb-caption">경기 종료 후 고개를 숙인 대표팀 선수들 (사진=FIFA)</div>' +
+          '</div>' +
+          '<p class="news-lead">2026 FIFA 월드컵 북중미 대회 조별리그 C조 최종전에서 대한민국 대표팀이 브라질에 0대 3으로 완패하며 16강 진출에 실패했다. 전반 12분 선제골을 허용한 뒤 추가 실점을 막지 못했다.</p>' +
+          '<div class="news-quote">"최선을 다했지만 결과가 아쉽습니다. 팬 여러분께 죄송합니다." — 주장 김민준</div>' +
+        '</div>' +
+        '<div class="news-comment-bar">' +
+          '<span class="news-comment-bar-label">💬 댓글</span>' +
+          '<span class="news-comment-count">4,821개</span>' +
+        '</div>' +
+        '<div class="news-sample-comments">' +
+          '<div class="news-cmt"><div class="news-cmt-name">축구팬★별이</div><div class="news-cmt-text">선수들 진짜 고생했다 ㅠㅠ 다음 월드컵엔 꼭!!</div><div class="news-cmt-likes">👍 2,341</div></div>' +
+          '<div class="news-cmt"><div class="news-cmt-name">soccer_kr</div><div class="news-cmt-text">아쉽긴 하지만 조편성이 너무 어려웠음</div><div class="news-cmt-likes">👍 1,089</div></div>' +
+        '</div>' +
+      '</div>';
+    }
+    return '';
   }
 
   function renderRound(idx){
@@ -650,12 +902,20 @@
       '<div class="choice-list" id="choiceList"></div>';
     setScreen(html);
 
+    var badgeMap = {
+      hero: { label:'✅', cls:'badge-hero' },
+      free: { label:'🤔', cls:'badge-free' },
+      harm: { label:'❌', cls:'badge-harm' }
+    };
+
     var list = document.getElementById('choiceList');
-    choices.forEach(function(choice, i){
+    choices.forEach(function(choice){
+      var badge = badgeMap[choice.type] || badgeMap.free;
       var btn = document.createElement('button');
-      btn.className = 'choice-btn';
+      btn.className = 'choice-btn choice-btn--' + choice.type;
       btn.type = 'button';
-      btn.textContent = '“' + choice.text + '”';
+      btn.innerHTML =
+        '<span class="choice-text">"' + escapeHtml(choice.text) + '"</span>';
       btn.addEventListener('click', function(){
         handleChoice(round, choice);
       });
@@ -664,48 +924,11 @@
   }
 
   function handleChoice(round, choice){
-    if(choice.type === 'discuss'){
-      renderDiscuss(round, choice);
-      return;
-    }
     state.history.push({ roundTitle: round.title, text: choice.text, type: choice.type });
     applyScore(choice);
     renderOutcome(choice);
   }
 
-  function renderDiscuss(round, choice){
-    var html =
-      '<div class="post-card" style="margin-bottom:16px;">' +
-        '<p class="post-title" style="margin-bottom:6px;">“' + escapeHtml(choice.text) + '”</p>' +
-        '<p class="post-excerpt">이 댓글을 보내기 전에, 어떤 점이 별로였는지 한 줄로 적어볼까요? (선택사항)</p>' +
-        '<div class="discuss-box">' +
-          '<textarea id="reasonInput" placeholder="예: 욕설이 너무 많아요, 진행이 늘어져요..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>' +
-          '<div class="discuss-actions">' +
-            '<button class="btn btn-primary btn-full" id="sendWithReason" disabled>이유 적고 보내기</button>' +
-            '<button class="btn btn-ghost btn-full" id="sendNoReason">이유 없이 그냥 보내기</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    setScreen(html);
-
-    var input = document.getElementById('reasonInput');
-    var withBtn = document.getElementById('sendWithReason');
-    input.addEventListener('input', function(){
-      withBtn.disabled = input.value.trim().length === 0;
-    });
-    withBtn.addEventListener('click', function(){
-      var outcome = round.discuss.withReason;
-      state.history.push({ roundTitle: round.title, text: choice.text + ' (이유: ' + input.value.trim() + ')', type: outcome.type });
-      applyScore(outcome);
-      renderOutcome(outcome);
-    });
-    document.getElementById('sendNoReason').addEventListener('click', function(){
-      var outcome = round.discuss.withoutReason;
-      state.history.push({ roundTitle: round.title, text: choice.text, type: outcome.type });
-      applyScore(outcome);
-      renderOutcome(outcome);
-    });
-  }
 
   function renderOutcome(choice){
     var cardClass = 'outcome-card';
@@ -713,13 +936,14 @@
     else if(choice.type === 'hero') cardClass += ' hero';
     else cardClass += ' free';
 
+    // 라운드별로는 왜 문제인지(why) 또는 짧은 긍정 메시지(outcome)만 표시
+    var mainText = choice.why || choice.outcome;
+
     var html =
-      '<p class="future-tag">' + escapeHtml(choice.future || '1년 후') + '</p>' +
       '<div class="' + cardClass + '">' +
-        '<span class="outcome-icon">' + (choice.icon || '📰') + '</span>' +
-        '<p class="outcome-text">' + escapeHtml(choice.outcome) + '</p>' +
+        '<span class="outcome-icon">' + (choice.icon || '💬') + '</span>' +
+        '<p class="outcome-text">' + escapeHtml(mainText) + '</p>' +
         (choice.legalTag ? '<span class="legal-tag">⚖️ ' + escapeHtml(choice.legalTag) + '</span>' : '') +
-        (choice.why ? '<details class="why"><summary>' + (choice.type === 'hero' ? '왜 이 선택이 도움이 됐을까요?' : '왜 문제가 될까요?') + '</summary><p>' + escapeHtml(choice.why) + '</p></details>' : '') +
       '</div>' +
       '<div class="spacer"></div>' +
       '<button class="btn btn-primary btn-full" id="continueBtn">' + (state.round >= ROUNDS.length - 1 ? '결과 보기 →' : '다음 상황으로 →') + '</button>';
@@ -755,48 +979,43 @@
 
     var epiloguePool = (state.harm === 0) ? EPILOGUES_GOOD : EPILOGUES_BAD;
     var epilogue = epiloguePool[Math.floor(Math.random() * epiloguePool.length)];
+    var isHarm = state.harm > 0;
+    var timeLabel = epilogue.timeLabel || '10년 후';
     var epilogueHtml =
-      '<div class="epilogue-card">' +
+      '<div class="epilogue-card' + (isHarm ? ' harm' : '') + '">' +
         '<span class="epilogue-tag">' + escapeHtml(epilogue.tag) + '</span>' +
-        '<p class="epilogue-title"><span class="epilogue-icon">' + epilogue.icon + '</span>' + escapeHtml(epilogue.title) + '</p>' +
+        '<span class="epilogue-time-label">' + escapeHtml(timeLabel) + '</span>' +
+        '<span class="outcome-icon">' + epilogue.icon + '</span>' +
         '<p class="epilogue-text">' + escapeHtml(epilogue.text) + '</p>' +
         (epilogue.legalTag ? '<span class="legal-tag">⚖️ ' + escapeHtml(epilogue.legalTag) + '</span>' : '') +
       '</div>';
 
     var html =
-      '<div class="tier-card">' +
-        '<span class="tier-emoji">' + tier.emoji + '</span>' +
-        '<p class="tier-label">' + tier.label + '</p>' +
-        '<p class="tier-msg">' + tier.msg + '</p>' +
-      '</div>' +
       '<div class="epilogue-head">' +
-        '<p class="future-tag">10년 후</p>' +
-        '<h3>당신과 같은 선택을 한 사람은, 어떻게 됐을까요?</h3>' +
-        '<p>댓글과 게시물은 사라지지 않아요. 시간이 지나 전혀 다른 곳 — 직업, 진로, 인간관계 — 에서 다시 나타날 수 있어요.</p>' +
+        '<p class="future-tag">' + escapeHtml(timeLabel) + '</p>' +
+        '<h3>당신의 미래는 어떻게 됐을까요?</h3>' +
+        '<p>지금 남기는 댓글 하나가 미래의 당신에게 돌아올 수 있어요.</p>' +
       '</div>' +
       '<div class="epilogue-list">' + epilogueHtml + '</div>' +
-      '<p class="epilogue-disclaimer">* 위 이야기는 비슷한 사례들을 바탕으로 구성한 가상의 인물입니다.</p>' +
+      '<p class="epilogue-disclaimer">* 이 이야기는 가상의 시나리오예요. 하지만 실제로도 비슷한 일이 일어날 수 있어요.</p>' +
       '<div class="tips-card">' +
         '<h3>건강한 댓글 3원칙</h3>' +
         '<ol>' +
           '<li>사람이 아니라 콘텐츠에 대해 말하기</li>' +
           '<li>사실을 확인한 뒤에 이야기하기</li>' +
-          '<li>보내기 전에 한 번 더 읽고, “내가 들어도 괜찮을까?” 생각하기</li>' +
+          '<li>보내기 전에 한 번 더 읽고, "내가 들어도 괜찮을까?" 생각하기</li>' +
         '</ol>' +
       '</div>' +
-      '<div class="resource-note">실제로 사이버폭력을 겪고 있거나 도움이 필요하다면, 학교 Wee센터나 117학교폭력신고센터(전화·문자 117)에 이야기해보세요.</div>' +
       '<button class="btn btn-ghost btn-full" id="restartBtn">다시 플레이하기</button>';
 
     setScreen(html);
     document.getElementById('restartBtn').addEventListener('click', function(){
       state = { empathy:0, harm:0, round:0, history:[], order:[] };
-      updateGauge();
-      renderIntro();
+        renderIntro();
     });
   }
 
   // init
-  updateGauge();
   renderIntro();
 })();
 </script>
