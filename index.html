@@ -1,12 +1,38 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- 반응형 / 기기 호환 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="format-detection" content="telephone=no">
-<title>댓글의 무게 — 사이버폭력 시뮬레이션</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- 교육용 콘텐츠 분류 (학교 방화벽 허용 지원) -->
+<meta name="classification" content="education">
+<meta name="category" content="educational-game">
+<meta name="audience" content="elementary-school-students">
+<meta name="rating" content="general">
+<meta name="content-rating" content="safe-for-kids">
+<meta name="education-level" content="primary">
+<meta name="subject" content="digital-citizenship, cyber-ethics, internet-safety">
+<meta name="grade-level" content="6">
+
+<!-- SEO / 검색 / 캐싱 -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="초등 사이버폭력 예방 교육 프로그램">
+<meta name="description" content="초등학교 6학년 대상 사이버폭력 예방 교육용 인터랙티브 시뮬레이션입니다. 댓글 선택에 따른 미래 결과를 체험합니다.">
+<meta name="keywords" content="사이버폭력예방, 초등교육, 디지털시민교육, 인터넷윤리, 댓글교육, 교육용게임">
+
+<!-- Open Graph (공유시 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="댓글의 무게 — 초등 사이버폭력 예방 교육">
+<meta property="og:description" content="내가 쓴 댓글이 미래에 어떤 영향을 미칠까요? 초등학생을 위한 교육용 시뮬레이션">
+<meta property="og:locale" content="ko_KR">
+
+<title>댓글의 무게 — 초등 사이버폭력 예방 교육 시뮬레이션</title>
 <style>
   :root{
     --bg-deep:#0B0F1A;
@@ -502,7 +528,7 @@
     .dot{transition:none;}
   }
 
-  /* 태블릿 / 크롬북 대형 화면 */
+  /* 태블릿 공통 (600px 이상) */
   @media (min-width: 600px){
     .page{padding:32px 24px 56px;}
     .phone{max-width:480px;}
@@ -511,7 +537,24 @@
     .screen{padding:8px 22px 26px;}
   }
 
-  /* 터치 디바이스에서 hover 효과 제거 (의도치 않은 하이라이트 방지) */
+  /* 갤럭시 탭 / Android 태블릿 (768~1024px) */
+  @media screen and (min-width: 768px) and (max-width: 1024px){
+    body{font-size:17px;}
+    .phone{max-width:520px;}
+    .choice-btn{font-size:17px;padding:20px 18px;}
+    .outcome-text{font-size:18px;}
+    .epilogue-text{font-size:17px;}
+  }
+
+  /* 크롬북 / 랩탑 (1025px 이상) */
+  @media screen and (min-width: 1025px){
+    .page{padding:40px 0 64px;max-width:560px;}
+    .phone{max-width:540px;}
+    .choice-btn{font-size:17px;padding:20px 20px;}
+    .btn{padding:18px 20px;}
+  }
+
+  /* 터치 디바이스에서 hover 효과 제거 */
   @media (hover: none){
     .choice-btn:hover{background:var(--surface-raised);border-color:var(--border-soft);}
     .btn-primary:hover,.btn-ghost:hover{filter:none;}
